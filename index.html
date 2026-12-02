@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VASUDHA | Indian Ethnic Wear</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#541b2b;--dark:#35101d;--gold:#b28a50;--cream:#faf6ef;--ink:#302521;--muted:#81746d}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,textarea{font:inherit}
+a{text-decoration:none;color:inherit}
+.announcement{background:var(--dark);color:#f5e8d2;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
+header{background:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-bottom:1px solid #eadfd1;position:sticky;top:0;z-index:10;gap:20px}
+.logo{color:var(--wine);font-family:'Playfair Display',serif;font-size:28px;letter-spacing:5px}
+.logo small{display:block;font:9px 'DM Sans';text-align:center;letter-spacing:4px}
+nav{display:flex;gap:20px;font-size:11px;letter-spacing:1px}
+nav a:hover{color:var(--gold)}
+.bag{border:1px solid var(--wine);padding:10px 16px;color:var(--wine);background:transparent;cursor:pointer}
+.hero{min-height:540px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(30,10,16,.82),rgba(30,10,16,.12)),url('images/hero.jpg') center 35%/cover;color:white;padding:70px 9%}
+.hero-content{max-width:520px}
+.eyebrow{color:#e1c28f;letter-spacing:4px;font-size:11px;margin-bottom:20px}
+.hero h1{font:clamp(42px,6vw,72px)/1.12 'Playfair Display';margin-bottom:20px}
+.hero p{line-height:1.8;font-size:14px;max-width:430px;color:#f0e5df}
+.primary{display:inline-block;background:var(--gold);color:white;padding:14px 25px;margin-top:25px;border:0;cursor:pointer;font-size:11px;letter-spacing:1px}
+.section{padding:75px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading span{color:var(--gold);font-size:10px;letter-spacing:4px}
+.heading h2{font:40px 'Playfair Display';color:var(--wine);margin-top:10px}
+.heading p{color:var(--muted);font-size:13px;margin-top:10px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.category{height:280px;position:relative;overflow:hidden}
+.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.category:hover img{transform:scale(1.06)}
+.category strong{position:absolute;bottom:0;left:0;right:0;padding:30px 10px 18px;text-align:center;color:white;background:linear-gradient(transparent,rgba(30,10,16,.8));font:25px 'Playfair Display'}
+.story{display:grid;grid-template-columns:1fr 1fr;background:#efe6da;align-items:center}
+.story img{width:100%;height:430px;object-fit:cover}
+.story-copy{padding:45px 12%}
+.story-copy h2{font:40px 'Playfair Display';color:var(--wine);margin:15px 0}
+.story-copy p{font-size:14px;line-height:2;color:var(--muted)}
+.catalogue{background:#fffdf9}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{background:transparent;border:1px solid #d9c9b8;padding:10px 14px;color:var(--wine);cursor:pointer;font-size:10px}
+.filter.active,.filter:hover{background:var(--wine);color:white}
+.search{padding:11px 14px;border:1px solid #d9c9b8;background:white;min-width:220px;outline-color:var(--gold)}
+.count{font-size:12px;color:var(--muted);margin:15px 0}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:white;border:1px solid #eee5dc;transition:.2s}
+.product:hover{transform:translateY(-4px);box-shadow:0 10px 25px #35101d12}
+.product img{width:100%;height:280px;object-fit:cover;display:block;background:#eee}
+.product-info{padding:15px}
+.tag{font-size:9px;letter-spacing:2px;color:var(--gold)}
+.product h3{font:19px 'Playfair Display';color:var(--wine);margin:7px 0}
+.product p{font-size:11px;color:var(--muted);min-height:30px}
+.price{font-size:14px;font-weight:700;color:var(--wine);margin:10px 0}
+.actions{display:flex;gap:7px}
+.actions button{flex:1;padding:10px 5px;font-size:10px;cursor:pointer}
+.details{border:1px solid var(--wine);background:white;color:var(--wine)}
+.add{background:var(--wine);color:white;border:1px solid var(--wine)}
+.no-results{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+.quote{background:var(--wine);color:white;text-align:center;padding:65px 10%}
+.quote h2{font:34px 'Playfair Display'}
+.quote p{color:#e5c99d;margin-top:14px;font-size:11px;letter-spacing:2px}
+.contact{background:#efe6da;text-align:center}
+.contact form{max-width:550px;margin:25px auto 0;display:grid;gap:12px}
+.contact input,.contact textarea{width:100%;padding:14px;border:1px solid #d9c9b8;background:#fffdf9}
+.contact textarea{min-height:100px}
+footer{background:var(--dark);color:#e8d8c5;padding:40px;text-align:center}
+footer h2{font:28px 'Playfair Display';letter-spacing:5px}
+footer p{font-size:11px;color:#c6ae99;margin-top:12px}
+.modal{display:none;position:fixed;inset:0;background:#160b0ddd;z-index:30;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:var(--cream);width:min(760px,100%);max-height:90vh;overflow:auto;position:relative;display:grid;grid-template-columns:1fr 1fr}
+.modal-box img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.modal-copy{padding:35px 25px}
+.modal-copy h2{font:30px 'Playfair Display';color:var(--wine);margin:12px 0}
+.modal-copy p{font-size:13px;line-height:1.8;color:var(--muted)}
+.close{position:absolute;right:12px;top:10px;background:white;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:19px}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}}
+@media(max-width:550px){.products{grid-template-columns:1fr 1fr;gap:10px}.product img{height:190px}.product-info{padding:10px}.actions{flex-direction:column}.categories{grid-template-columns:1fr 1fr}.category{height:210px}.story{grid-template-columns:1fr}.story-copy{padding:35px 8%}.modal-box{grid-template-columns:1fr}.modal-box img{height:250px;min-height:0}.modal-copy{padding:25px}.search{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="announcement">A CELEBRATION OF INDIAN CRAFTSMANSHIP · DISCOVER VASUDHA</div>
+
+<header>
+<a class="logo" href="#">VASUDHA<small>INDIAN ETHNIC WEAR</small></a>
+<nav>
+<a href="#home">HOME</a><a href="#collections">COLLECTIONS</a><a href="#story">OUR STORY</a><a href="#shop">SHOP</a><a href="#contact">CONTACT</a>
+</nav>
+<button class="bag" onclick="showBag()">BAG (<span id="bagCount">0</span>)</button>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">THE ART OF INDIAN ELEGANCE</div>
+<h1>Tradition,<br>Woven with<br>Elegance.</h1>
+<p>Discover timeless Indian ethnic wear, thoughtfully chosen for every celebration, every tradition and every beautiful moment.</p>
+<a class="primary" href="#shop">EXPLORE COLLECTIONS</a>
+</div>
+</section>
+
+<section class="section" id="collections">
+<div class="heading"><span>EXPLORE VASUDHA</span><h2>Our Collections</h2><p>Pieces that celebrate the beauty of Indian tradition.</p></div>
+<div class="categories">
+<a class="category" href="#shop" onclick="chooseCategory('Sarees')"><img src="images/hero.jpg" alt="Sarees"><strong>Sarees</strong></a>
+<a class="category" href="#shop" onclick="chooseCategory('Kurtis')"><img src="images/kurtis.jpg" alt="Kurtis"><strong>Kurtis</strong></a>
+<a class="category" href="#shop" onclick="chooseCategory('Lehengas')"><img src="images/lehengas.jpg" alt="Lehengas"><strong>Lehengas</strong></a>
+<a class="category" href="#shop" onclick="chooseCategory('Accessories')"><img src="images/jewellery.jpg" alt="Accessories"><strong>Accessories</strong></a>
+</div>
+</section>
+
+<section class="story" id="story">
+<img src="images/story.jpg" alt="Traditional silk saree">
+<div class="story-copy"><span class="eyebrow">THE VASUDHA STORY</span><h2>Rooted in Tradition. Made for Today.</h2><p>At VASUDHA, we celebrate the artistry, colours and timeless beauty of Indian ethnic fashion. Explore graceful sarees, beautiful festive ensembles and thoughtful accessories inspired by the richness of our traditions.</p></div>
+</section>
+
+<section class="section catalogue" id="shop">
+<div class="heading"><span>THE VASUDHA BOUTIQUE</span><h2>Discover Your Style</h2><p>Explore our curated collection of ethnic favourites.</p></div>
+<div class="toolbar">
+<div class="filters">
+<button class="filter active" onclick="filterCategory('All',this)">ALL</button>
+<button class="filter" onclick="filterCategory('Sarees',this)">SAREES</button>
+<button class="filter" onclick="filterCategory('Kurtis',this)">KURTIS</button>
+<button class="filter" onclick="filterCategory('Lehengas',this)">LEHENGAS</button>
+<button class="filter" onclick="filterCategory('Accessories',this)">ACCESSORIES</button>
+</div>
+<input class="search" id="search" placeholder="Search outfits..." oninput="renderProducts()">
+</div>
+<div class="count" id="count"></div>
+<div class="products" id="products"></div>
+</section>
+
+<section class="quote"><h2>“Elegance is timeless. Tradition is beautiful.”</h2><p>VASUDHA · TRADITION, WOVEN WITH ELEGANCE</p></section>
+
+<section class="section contact" id="contact">
+<div class="heading"><span>WE WOULD LOVE TO HEAR FROM YOU</span><h2>Get in Touch</h2><p>Have a question about an outfit? Send us an enquiry.</p></div>
+<form id="enquiry">
+<input id="name" placeholder="Your Name" required>
+<input id="email" type="email" placeholder="Your Email Address" required>
+<textarea id="message" placeholder="Tell us what you're looking for..." required></textarea>
+<button class="primary" type="submit">SEND ENQUIRY</button>
+</form>
+</section>
+
+<footer><h2>VASUDHA</h2><p>INDIAN ETHNIC WEAR</p><p>Tradition, Woven with Elegance.</p><p>© 2026 VASUDHA · DEMO BOUTIQUE WEBSITE</p></footer>
+
+<div class="modal" id="modal" onclick="closeOutside(event)">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">×</button>
+<img id="modalImage" src="" alt="Selected outfit">
+<div class="modal-copy">
+<span class="tag" id="modalCategory"></span>
+<h2 id="modalName"></h2>
+<div class="price" id="modalPrice"></div>
+<p id="modalDescription"></p>
+<button class="primary" id="modalEnquire">ENQUIRE ABOUT THIS OUTFIT</button>
+</div>
+</div>
+</div>
+
+<script>
+const products = [
+{id:1,name:"The Heritage Saree",category:"Sarees",price:2499,image:"hero.jpg",description:"Timeless traditional elegance."},
+{id:2,name:"Banarasi Royal Red",category:"Sarees",price:3299,image:"saree2.jpg",description:"Classic Banarasi-inspired style."},
+{id:3,name:"Pastel Grace Saree",category:"Sarees",price:2899,image:"saree3.jpg",description:"Soft and elegant occasion wear."},
+{id:4,name:"Blue Silk Saree",category:"Sarees",price:3799,image:"saree4.jpg",description:"Beautiful blue silk-inspired style."},
+{id:5,name:"Yellow Cotton Saree",category:"Sarees",price:1999,image:"saree5.jpg",description:"A cheerful traditional look."},
+{id:6,name:"The Silk Heritage",category:"Sarees",price:3499,image:"story.jpg",description:"A timeless silk-inspired look."},
+{id:7,name:"The Everyday Kurti",category:"Kurtis",price:1299,image:"kurtis.jpg",description:"Effortless everyday ethnic style."},
+{id:8,name:"Floral Charm Kurti",category:"Kurtis",price:1499,image:"kurti2.jpg",description:"Floral-inspired casual elegance."},
+{id:9,name:"Anarkali Classic",category:"Kurtis",price:1899,image:"kurti3.jpg",description:"A graceful Anarkali-inspired outfit."},
+{id:10,name:"Pink Embroidered Kurti",category:"Kurtis",price:1699,image:"kurti4.jpg",description:"A beautiful embroidered look."},
+{id:11,name:"White Printed Kurti",category:"Kurtis",price:1399,image:"kurti5.jpg",description:"A fresh printed ethnic style."},
+{id:12,name:"The Celebration Lehenga",category:"Lehengas",price:4999,image:"lehengas.jpg",description:"A celebration-ready ensemble."},
+{id:13,name:"Pastel Dream Lehenga",category:"Lehengas",price:5499,image:"lehenga2.jpg",description:"A soft pastel-inspired style."},
+{id:14,name:"Emerald Festive Lehenga",category:"Lehengas",price:5999,image:"lehenga3.jpg",description:"A rich festive-inspired look."},
+{id:15,name:"The Golden Accent",category:"Accessories",price:799,image:"jewellery.jpg",description:"Traditional jewellery inspiration."},
+{id:16,name:"Kundan Necklace",category:"Accessories",price:1499,image:"jewellery2.jpg",description:"A statement jewellery piece."},
+{id:17,name:"Pearl Jhumka",category:"Accessories",price:999,image:"jewellery3.jpg",description:"A graceful finishing touch."},
+{id:18,name:"Royal Accessories",category:"Accessories",price:1199,image:"accessories.jpg",description:"Traditional-inspired accessories."},
+{id:19,name:"Golden Bangles",category:"Accessories",price:899,image:"jewellery4.jpg",description:"A classic festive accessory."},
+{id:20,name:"Bridal Necklace",category:"Accessories",price:1799,image:"jewellery5.jpg",description:"A traditional-inspired necklace."}
+];
+
+let activeCategory="All";
+let bag=[];
+
+function renderProducts(){
+const search=document.getElementById("search").value.toLowerCase();
+const filtered=products.filter(p=>
+(activeCategory==="All"||p.category===activeCategory)&&
+(p.name.toLowerCase().includes(search)||p.category.toLowerCase().includes(search))
+);
+document.getElementById("count").textContent="Showing "+filtered.length+" of 20 styles";
+document.getElementById("products").innerHTML=filtered.length?filtered.map(p=>`
+<article class="product">
+<img src="images/${p.image}" alt="${p.name}" loading="lazy">
+<div class="product-info">
+<div class="tag">${p.category.toUpperCase()}</div>
+<h3>${p.name}</h3>
+<p>${p.description}</p>
+<div class="price">₹${p.price.toLocaleString("en-IN")}</div>
+<div class="actions">
+<button class="details" onclick="showDetails(${p.id})">VIEW DETAILS</button>
+<button class="add" onclick="addToBag(${p.id})">ADD TO BAG</button>
+</div>
+</div>
+</article>`).join(""):'<div class="no-results">No matching styles found. Try another search.</div>';
+}
+
+function filterCategory(category,button){
+activeCategory=category;
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderProducts();
+}
+
+function chooseCategory(category){
+activeCategory=category;
+document.querySelectorAll(".filter").forEach(b=>{
+b.classList.toggle("active",b.textContent.trim().toLowerCase()===category.toLowerCase());
+});
+renderProducts();
+}
+
+function addToBag(id){
+const p=products.find(item=>item.id===id);
+bag.push(p);
+document.getElementById("bagCount").textContent=bag.length;
+alert(p.name+" added to your demo bag. No order has been placed.");
+}
+
+function showBag(){
+if(!bag.length){alert("Your demo bag is empty. Explore the collection!");return;}
+alert("YOUR DEMO BAG\n\n"+bag.map((p,i)=>(i+1)+". "+p.name+" - ₹"+p.price.toLocaleString("en-IN")).join("\n")+"\n\nDemo only. No order has been placed.");
+}
+
+function showDetails(id){
+const p=products.find(item=>item.id===id);
+document.getElementById("modalImage").src="images/"+p.image;
+document.getElementById("modalName").textContent=p.name;
+document.getElementById("modalCategory").textContent=p.category;
+document.getElementById("modalPrice").textContent="₹"+p.price.toLocaleString("en-IN");
+document.getElementById("modalDescription").textContent=p.description;
+document.getElementById("modalEnquire").onclick=()=>enquireProduct(p);
+document.getElementById("modal").classList.add("show");
+}
+
+function enquireProduct(p){
+document.getElementById("message").value="I would like to enquire about: "+p.name;
+closeModal();
+document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+function closeModal(){document.getElementById("modal").classList.remove("show");}
+function closeOutside(event){if(event.target.id==="modal")closeModal();}
+
+document.getElementById("enquiry").addEventListener("submit",function(e){
+e.preventDefault();
+const subject=encodeURIComponent("VASUDHA Website Enquiry");
+const body=encodeURIComponent("Name: "+document.getElementById("name").value+
+"\nEmail: "+document.getElementById("email").value+
+"\n\nMessage: "+document.getElementById("message").value);
+alert("Your email app will open with your enquiry. This is a demo form.");
+location.href="mailto:hello@example.com?subject="+subject+"&body="+body;
+});
+
+renderProducts();
+</script>
+</body>
+</html>
